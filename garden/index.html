@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf1">
+<title>ハニーハウス ― 世界を統べたあなたの帰る場所 ― 公式サイト</title>
+<meta name="description" content="世界統一から二年。湖を望む高原の屋敷に、十五人の想いが集まる。ハニーハウスの世界観、キャラクター、システムと、音楽やイラストを楽しめるアトリエ。">
+<link rel="icon" href="crest.svg">
+<link rel="preload" href="art/garden-15.webp" as="image" fetchpriority="high">
+<link rel="preload" href="art/title.webp" as="image">
+<link rel="preload" href="fonts/serif.woff?v=3" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="data.js?v=7"></script><script defer src="supporting.js"></script><script defer src="app.js?v=7"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22C10 18 1 14 1 7.7C1 1.2 9 0 12 6C15 0 23 1.2 23 7.7C23 14 14 18 12 22Z"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path fill="currentColor" d="M8 4.5 21 2v14.8c0 4.1-8 5-8 1 0-2.7 4.2-4.1 6.3-3V7L9.7 9v10c0 4.1-8 5-8 1 0-2.7 4.2-4.1 6.3-3Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 6Q7 3 2 4V19Q7 17 12 20Q17 17 22 19V4Q17 3 12 6V20M5 8L9 9M5 12L9 13M15 9L19 8M15 13L19 12"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M4 4 20 20M4 20 20 4"/></symbol>
+<symbol id="chev" viewBox="0 0 32 32"><path d="M10 4 22 16 10 28" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="leaf" viewBox="0 0 110 28"><path d="M107 14C76 14 75 24 51 16S20 14 2 14M95 14C63 16 62 1 52 5C46 7 53 14 55 9M86 15Q70 22 63 22" stroke="currentColor" fill="none" stroke-width="1.2"/><path fill="currentColor" d="M93 14Q84 1 70 4Q80 13 93 14M79 13Q72 6 64 8Q73 15 79 13M80 17Q70 28 57 25Q73 17 80 17M54 17Q39 7 28 11Q37 17 54 17M107 9 110 14 107 19 103 14M17 11 25 14 17 17 10 14"/></symbol>
+</defs></svg>
+<header id="mast">
+<a href="#top" class="brand" aria-label="ハニーハウス トップ"><img src="crest.svg" alt=""><span>Honey House<small>OFFICIAL SITE</small></span></a>
+<nav id="nav" aria-label="メインメニュー">
+<a href="#top" aria-current="page">Top<small>トップ</small></a>
+<a href="#world">World<small>世界観</small></a>
+<a href="#character">Character<small>キャラクター</small></a>
+<a href="#system">System<small>システム</small></a>
+<a href="#atelier">Atelier<small>アトリエ</small></a>
+</nav>
+<div class="tools">
+<button type="button" id="bgm" aria-controls="jukebox" aria-expanded="false" aria-label="BGMプレイヤーを開く"><svg><use href="#music"/></svg>BGM<span class="wave"><i></i><i></i><i></i><i></i><i></i></span></button>
+<button type="button" id="menu" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button></div>
+</header>
+<main>
+<section id="top" class="hero" data-mode="0" aria-label="ハニーハウス">
+<button type="button" class="slides" aria-label="メインビジュアルを拡大" aria-haspopup="dialog">
+<img class="scene current" src="art/garden-15.webp" alt="庭でお茶会の準備をしていた十五人のハニーが、あなたに気づいて一斉に振り向く" fetchpriority="high">
+<img class="scene" src="art/lake-dusk.webp" fetchpriority="low" alt="夕映えの湖畔で、花冠を手にあなたを迎えるハニーたち">
+<img class="scene" src="art/music-night.webp" fetchpriority="low" alt="月明かりの音楽室で、ピアノを囲んだハニーたちが微笑む">
+</button>
+<div class="mist"></div>
+<div class="petals" aria-hidden="true"></div>
+<div class="titleblock">
+<h1><img src="art/title.webp" alt="ハニーハウス Honey House" fetchpriority="high"></h1>
+<p class="promise">世界を統べたあなたに、<br>十五人の<span>「おかえり」</span>を。</p>
+<button class="movie ruby" aria-label="オープニングムービーを再生" aria-haspopup="dialog"><i><svg><use href="#play"/></svg></i><span>Opening Movie</span></button>
+</div>
+<div class="switcher" role="group" aria-label="メインビジュアルを選ぶ">
+<button aria-pressed="true" aria-label="庭で迎える十五人"><img src="art/garden-15.webp" alt=""></button>
+<button aria-pressed="false" aria-label="夕暮れの湖畔"><img src="art/lake-dusk.webp" alt=""></button>
+<button aria-pressed="false" aria-label="月夜の演奏会"><img src="art/music-night.webp" alt=""></button>
+</div>
+<a class="scroll" aria-label="世界観へスクロール" href="#world">SCROLL<span></span></a>
+<div class="heroedge"></div>
+</section>
+<section id="world" class="chapter">
+<div class="landscape"><img loading="lazy" alt="リヴェル湖を望む高原のハニーハウス" src="art/a47.webp"></div>
+<div class="inner">
+<div class="story reveal">
+<h2>World<small>世界観</small></h2>
+<h3>世界をひとつにした、<br>そのあとの物語。</h3>
+<p>魔術で灯りがともり、国境を越えて列車が走る。<br>あなたがこの世界を統一して、二年が経ちました。</p>
+<p>国境を越えて富を分かち合い、誰もが食事と住まい、医療と教育を得られるようになりました。荒れていた森は緑を取り戻し、川には銀色の魚の群れが戻ってきました。</p>
+<p>湖を望む高原に建つ、ハニーハウス。ここであなたを迎える六人と、各地から力を貸す九人。あなたを愛する十五人のハニーたちが、それぞれの才能で世界を支えています。</p><p>鍵を取り出すより先に、扉の向こうで足音が重なります。</p>
+<p class="greeting">「おかえりなさい、ご主人様！」</p>
+<button class="linebtn" id="travel"><svg><use href="#book"/></svg>六か国と自治区を巡る</button>
+</div>
+</div>
+</section>
+<section id="character" class="chapter damask">
+<div class="inner reveal">
+<span id="supporting" aria-hidden="true"></span>
+<h2>Character<small>キャラクター</small></h2>
+<div id="cast-menu" class="underlines" role="group" aria-label="キャラクターの種類">
+<button aria-pressed="true" aria-controls="honey-panel">ハニーたち <i>15</i></button>
+<button aria-pressed="false" aria-controls="support-panel">サブキャラクター <i>19</i></button>
+</div>
+<div id="honey-panel">
+<div class="cast-panel">
+<button class="portrait frame" id="portrait" aria-label="キャラクターの全身イラストを見る"><img alt="" id="portrait-art" loading="lazy"><span class="enlarge" aria-hidden="true">＋</span></button>
+<div class="charinfo" aria-live="polite">
+<div class="identity"><span id="role"></span><span id="age"></span></div>
+<h3><span id="name"></span><i id="english"></i></h3>
+<blockquote id="quote"></blockquote><p id="desc"></p>
+<div class="actions"><button class="linebtn" id="show-profile"><svg><use href="#book"/></svg>紹介カード</button><button class="linebtn" id="char-track"><svg><use href="#music"/></svg>テーマ曲を聴く</button></div>
+</div></div>
+<div class="faces" role="group" aria-label="15人のハニーたち"></div>
+</div>
+<div id="support-panel" hidden>
+<div class="support-focus">
+<div class="cameo">
+<button id="support-back" class="step" aria-label="前のサブキャラクター"><svg><use href="#chev"/></svg></button>
+<div class="portrait frame"><img alt="" id="support-picture" loading="lazy"></div>
+<button id="support-next" class="step" aria-label="次のサブキャラクター"><svg><use href="#chev"/></svg></button>
+</div>
+<div class="charinfo" aria-live="polite" aria-atomic="true">
+<div class="identity"><span id="support-org"></span><span id="support-role"></span></div>
+<h3><span id="support-name"></span><span id="support-age"></span></h3>
+<blockquote id="support-line"></blockquote><p id="support-description"></p>
+</div>
+</div>
+<div id="support-list" role="group" aria-label="サブキャラクターを選ぶ"></div>
+</div>
+</div>
+</section>
+<section id="system" class="chapter">
+<div class="inner reveal">
+<h2>System<small>システム</small></h2>
+<div class="system-nav">
+<div id="feature-menu" class="underlines" role="group" aria-label="システムの詳細"></div>
+<a class="jump-view" href="#status-view">ステータスビュー<svg aria-hidden="true"><use href="#chev"/></svg></a>
+</div>
+<div class="feature">
+<div class="frame"><img id="feature-art" alt="" loading="lazy"></div>
+<div class="feature-text" aria-live="polite"><i id="feature-label"></i><h3 id="feature-heading"></h3><p id="feature-body"></p><p id="feature-more"></p></div>
+</div>
+<div id="status-view">
+<div class="status-guide">
+<h3>Status View<small>ステータスビューの見方</small></h3>
+<p>画面上部には日数と時間帯、天気、ハニーの総数と在宅人数が並びます。下の項目を選んで、体験画面を切り替えてみましょう。</p>
+<div id="guide-tabs" role="group" aria-label="体験画面のタブを切り替える">
+<button data-view="map" aria-pressed="true" aria-controls="atlas"><span><i>01</i>地図</span><span>屋敷の1階と庭、2階の個室から、施設、近郊、世界まで。「みんなの現在地」で顔を選ぶと、居場所と行動が分かります。</span></button>
+<button data-view="honey" aria-pressed="false" aria-controls="atlas"><span><i>02</i>ハニー</span><span>一人ずつのカードに、現在地や暮らし方、担当する計画を表示。最後にそっと添えられるのは、彼女の「心の声」です。</span></button>
+<button data-view="world" aria-pressed="false" aria-controls="atlas"><span><i>03</i>世界情勢</span><span>各地から届いた知らせには「既知」「要相談」などの印がつきます。その下に、分かったことと次の相談が並びます。</span></button>
+</div>
+<h4>話しかける・移動する</h4>
+<p>下部の入力欄には、自由に言葉を書けます。上の「昼」を押すと、時間を進める文が入ります。地図の「移動文」からは、選んだ場所へ向かう文を下書きできます。</p>
+</div>
+<div class="status-preview">
+<div class="frame"><iframe id="atlas" title="ステータスビュー体験版・第1日の朝" loading="lazy" sandbox="allow-scripts" src="status.html"></iframe></div>
+<div class="status-caption"><span>体験版　／　第1日の朝</span><a id="open-atlas" href="status.html#map" target="_blank" rel="noopener">別画面で開く<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 5H4v15h15v-6M10 14 20 4M13 4h7v7"/></svg></a></div>
+</div>
+</div>
+</div>
+</section>
+<section id="atelier" class="chapter damask">
+<div class="inner reveal">
+<h2>Atelier<small>アトリエ</small></h2>
+<div class="atelier-nav underlines"><a href="#soundtrack"><svg><use href="#music"/></svg>音楽室</a><a href="#orchestra"><svg><use href="#music"/></svg>オーケストラ版</a><a href="#gallery"><svg><use href="#book"/></svg>ギャラリー</a></div>
+<div id="soundtrack">
+<div id="journey" class="album-side">
+<div id="orchestra" class="record"><img loading="lazy" src="art/disc00.webp" alt="主題歌のジャケット" id="cover"></div>
+<h3>Honey House <span>Sound Track</span></h3>
+<a class="suno-link" href="https://suno.com/album/ad33c73e-77f5-4c84-b98b-c88b55580ffb" target="_blank" rel="noopener">Suno でアルバムを開く</a>
+<div id="player-home">
+<div id="jukebox" role="region" aria-label="音楽プレイヤー">
+<div class="player-bar"><a href="#soundtrack"><svg><use href="#music"/></svg>音楽室</a><button id="prev-song" aria-label="前の曲"><svg><use href="#chev"/></svg></button><span id="song-no" tabindex="-1" aria-live="polite" aria-atomic="true"></span><button id="next-song" aria-label="次の曲"><svg><use href="#chev"/></svg></button><button id="fold" aria-label="プレイヤーをたたむ"><svg><use href="#chev"/></svg></button><button id="stop" aria-label="プレイヤーを閉じて停止"><svg><use href="#cross"/></svg></button></div>
+<div id="embed"></div>
+<a class="track-link" target="_blank" rel="noopener">Suno でこの曲を聴く</a>
+</div></div></div>
+<div class="track-side"><h3>Track List<small id="album-length"></small></h3>
+<div class="filters" role="group" aria-label="曲の種類"><button aria-pressed="true">すべて</button><button aria-pressed="false">主題歌</button><button aria-pressed="false">キャラ曲</button><button aria-pressed="false">劇伴</button><button aria-pressed="false">旅先</button></div><div id="tracks" tabindex="0" role="group" aria-label="収録曲を選択"></div>
+</div>
+</div>
+<div id="gallery" class="reveal">
+<h3>Gallery<small>イラストギャラリー</small></h3>
+<h4 id="together"><svg aria-hidden="true"><use href="#heart"/></svg>ふたりの時間</h4>
+<div class="gallery-grid" id="romance-grid" role="group" aria-labelledby="together">
+<button type="button" aria-label="エミリア　授与する場所を拡大" aria-haspopup="dialog"><img width="720" height="405" loading="lazy" alt="" src="art/thumb-love-emilia.webp"><span>エミリア　授与する場所</span></button>
+<button type="button" aria-label="ローズ　傘の真ん中を拡大" aria-haspopup="dialog"><img width="720" height="405" loading="lazy" alt="" src="art/thumb-love-rose.webp"><span>ローズ　傘の真ん中</span></button>
+<button type="button" aria-label="ティナ　ここから先は初めてを拡大" aria-haspopup="dialog"><img width="720" height="405" loading="lazy" alt="" src="art/thumb-love-tina.webp"><span>ティナ　ここから先は初めて</span></button>
+<button type="button" aria-label="プルシア　白詰草のくすぐりっこを拡大" aria-haspopup="dialog"><img width="720" height="405" loading="lazy" alt="" src="art/thumb-love-plucia.webp"><span>プルシア　白詰草のくすぐりっこ</span></button>
+<button type="button" aria-label="シンディ　その先はを拡大" aria-haspopup="dialog"><img width="720" height="405" loading="lazy" alt="" src="art/thumb-love-cindy.webp"><span>シンディ　その先は</span></button>
+<button type="button" aria-label="ケイティ　青い時間を拡大" aria-haspopup="dialog"><img width="720" height="405" loading="lazy" alt="" src="art/thumb-love-katie.webp"><span>ケイティ　青い時間</span></button>
+</div>
+<h4 id="daily"><svg aria-hidden="true"><use href="#book"/></svg>みんなの日常</h4>
+<div class="gallery-grid" id="daily-grid" role="group" aria-labelledby="daily"></div>
+</div>
+</div></section>
+</main>
+<footer>
+<img alt="夕暮れの玄関で手を差し伸べるアリシャ" src="art/a58.webp" loading="lazy">
+<div><img src="art/title.webp" alt="ハニーハウス">
+<p>世界を統べたあなたの帰る場所</p>
+<dl><dt>ジャンル</dt><dd>恋と共同生活のファンタジー</dd><dt>プラットフォーム</dt><dd>STORY ENGINE</dd><dt>制作</dt><dd>Guarhiro</dd></dl>
+<a href="#top" class="linebtn">ページの先頭へ</a>
+</div>
+<small>© Guarhiro  /  Honey House</small></footer>
+<dialog id="lightbox" aria-labelledby="caption"><button class="close" aria-label="閉じる"><svg><use href="#cross"/></svg></button>
+<div id="viewer"></div><div class="pager"><button class="prev" aria-label="前へ"><svg><use href="#chev"/></svg></button><span id="caption"></span><button class="next" aria-label="次へ"><svg><use href="#chev"/></svg></button></div></dialog>
+<dialog id="tour" aria-labelledby="tour-title">
+<button class="close" aria-label="閉じる"><svg><use href="#cross"/></svg></button>
+<div class="location"><img alt=""><div><h3 id="tour-title"></h3><span></span></div></div>
+<p></p><div id="places"></div>
+<button class="linebtn" id="place-track" hidden><svg aria-hidden="true"><use href="#music"/></svg><span></span></button>
+</dialog>
+</body></html>
