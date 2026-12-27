@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self' 'sha256-QctHa0PghNn+jcZ/H5RJRwAITLqShQ2v/6BmbdA9KPw=' 'strict-dynamic'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self' 'sha256-uXHcdoYYu26ySJQGeof+73Xhd1+vAtC4eGyv2jCJrlk=' 'strict-dynamic'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Honey House</title>
-<style>html,body{background:#fcf7ec;margin:0}</style>
+<style>html,body{background:#fcf7ec;margin:0}
+/* Below 380px a portrait and a longer name need more space than a third of a row. */
+@media(max-width:380px){
+ #view-map .roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-map .roster .person-text strong{white-space:normal;overflow-wrap:anywhere}
+}
+</style>
 </head>
 <body>
 <script>(() => {
@@ -17,7 +23,7 @@
  for (const file of ['images',lang]) {
    const script = document.createElement('script');
    script.async = false;
-   script.src = 'panel/'+file+'.js?v=43a';
+   script.src = 'panel/'+file+'.js?v=43b';
    document.head.append(script);
  }
 })();

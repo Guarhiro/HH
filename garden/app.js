@@ -464,7 +464,7 @@ matchCastHash();
 // The local preview accepts tab names only. Drafts never leave the preview.
 const atlas=$('#atlas'),guideTabs=$$('#guide-tabs button');
 let activeView='map';
-const panelURL=view=>'status.html?lang='+lang+'&v=8#'+view;
+const panelURL=view=>'status.html?lang='+lang+'&v=9#'+view;
 function markGuideTab(view){
  const index=guideTabs.findIndex(b=>b.dataset.view===view);
  if(index===-1)return;
