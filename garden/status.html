@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self' 'sha256-uXHcdoYYu26ySJQGeof+73Xhd1+vAtC4eGyv2jCJrlk=' 'strict-dynamic'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self' 'sha256-Cnfhm/GC9cAVhmEYjQ9//iBYiQQLqod0SzHq7UCVEOQ=' 'strict-dynamic'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Honey House</title>
 <style>html,body{background:#fcf7ec;margin:0}
 /* Below 380px a portrait and a longer name need more space than a third of a row. */
@@ -16,8 +16,14 @@
 </head>
 <body>
 <script>(() => {
- const choice = new URLSearchParams(location.search).get('lang');
- const lang = ['ja','ko','zh-Hant','en'].includes(choice) ? choice : 'ja';
+ // Resolve only known names, including common regional Chinese URLs.
+ function panelLanguage() {
+  const code=(new URLSearchParams(location.search).get('lang')||'').toLowerCase().replaceAll('_','-');
+  if(['zh-cn','zh-sg','zh-my','zh-hans','zh-hans-cn','zh-hans-sg','zh-hans-my'].includes(code))return 'zh-Hans';
+  if(['zh','zh-tw','zh-hk','zh-mo','zh-hant','zh-hant-tw','zh-hant-hk','zh-hant-mo'].includes(code))return 'zh-Hant';
+  return ['ko','en'].includes(code) ? code : 'ja';
+ }
+ const lang = panelLanguage();
  document.documentElement.lang = lang;
  // Keep all art same-site. Load only the requested interface.
  for (const file of ['images',lang]) {

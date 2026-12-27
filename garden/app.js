@@ -4,8 +4,9 @@ const $=sel=>document.querySelector(sel), $$=sel=>[...document.querySelectorAll(
 const selector=$('#language'), storageKey='honey-house:language';
 const codes=Object.keys(ui);
 function languageCode(value) {
- const code=String(value||'').toLowerCase();
- if(['zh','zh-tw','zh-hk','zh-hant'].includes(code))return 'zh-Hant';
+ const code=String(value||'').toLowerCase().replaceAll('_','-');
+ if(['zh-cn','zh-sg','zh-my','zh-hans','zh-hans-cn','zh-hans-sg','zh-hans-my'].includes(code))return 'zh-Hans';
+ if(['zh','zh-tw','zh-hk','zh-mo','zh-hant','zh-hant-tw','zh-hant-hk','zh-hant-mo'].includes(code))return 'zh-Hant';
  return codes.find(x=>x===code);
 }
 function savedLanguage(){
@@ -38,7 +39,9 @@ function applyLanguage(code){
  for(const [key,attr] of Object.entries({aria:'aria-label',alt:'alt',title:'title',content:'content'})){
   $$('[data-'+key+']').forEach(node=>node.setAttribute(attr,copy[node.dataset[key]]));
  }
- for(const img of $$('[data-logo]'))img.src=lang==='ja'?'art/title.webp':'art/title-'+lang+'.webp';
+ // 甜蜜之家 is written identically in both Chinese scripts.
+ const logoLang=lang==='zh-Hans'?'zh-Hant':lang;
+ for(const img of $$('[data-logo]'))img.src=logoLang==='ja'?'art/title.webp':'art/title-'+logoLang+'.webp';
 }
 applyLanguage(savedLanguage());
 
@@ -422,7 +425,7 @@ function labelGuests(){
  const guest=guests[i],img=new Image();
  img.src='cast/'+guest.portrait;img.alt='';img.loading='lazy';
  button.setAttribute('aria-label',guest.name);button.title=guest.name;
- button.replaceChildren(img,guest.name.split(/[・\s]/)[0]);
+ button.replaceChildren(img,guest.name.split(/[・·\s]/)[0]);
  });
 }
 labelGuests();
@@ -464,7 +467,7 @@ matchCastHash();
 // The local preview accepts tab names only. Drafts never leave the preview.
 const atlas=$('#atlas'),guideTabs=$$('#guide-tabs button');
 let activeView='map';
-const panelURL=view=>'status.html?lang='+lang+'&v=9#'+view;
+const panelURL=view=>'status.html?lang='+lang+'&v=10#'+view;
 function markGuideTab(view){
  const index=guideTabs.findIndex(b=>b.dataset.view===view);
  if(index===-1)return;

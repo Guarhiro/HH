@@ -402,6 +402,7 @@ footer{padding:0 0 45px;min-height:0}footer>img{position:relative;width:100%;hei
 }
 html:lang(en){--jp:Georgia,'Times New Roman',serif}
 html:lang(ko){--jp:'AppleMyungjo','Nanum Myeongjo','Noto Serif KR',Batang,serif;word-break:keep-all;overflow-wrap:break-word}
+html:lang(zh-Hans){--jp:'Songti SC','Noto Serif SC','SimSun','PingFang SC','Microsoft YaHei',serif}
 html:lang(zh-Hant){--jp:'Songti TC','Noto Serif TC','PMingLiU','PingFang TC',serif}
 html:lang(en) :is(p,blockquote,.linebtn,.identity,.feature-text h3,.story h3,.status-caption,footer p,.underlines button,.underlines a,.filters button,.gallery-grid span,.track,#guide-tabs button span,.jump-view){letter-spacing:.012em}
 html:lang(en) :is(.charinfo p,.story p,.feature p,.status-guide p,#guide-tabs button span+span){line-height:1.75;font-size:1.04rem}
@@ -410,7 +411,7 @@ html:lang(en) #english{display:none}
 html:lang(en) :is(h2,.status-guide h3,#gallery h3) small{letter-spacing:.08em}
 html:lang(en) .hero[data-mode] .promise{font-size:clamp(13px,1.68vw,2.15rem);letter-spacing:0}
 html:lang(ko) .hero[data-mode] .promise{font-size:clamp(13px,1.56vw,2rem);letter-spacing:.01em}
-html:lang(zh-Hant) .hero[data-mode] .promise{letter-spacing:.025em}
+html:lang(zh) .hero[data-mode] .promise{letter-spacing:.025em}
 html:not(:lang(ja)) .hero[data-mode] .promise{text-wrap:balance;line-height:1.65}
 html:not(:lang(ja)) .charinfo h3{flex-wrap:wrap;row-gap:5px}
 html:not(:lang(ja)) .identity{letter-spacing:.035em;gap:6px 14px;flex-wrap:wrap}
